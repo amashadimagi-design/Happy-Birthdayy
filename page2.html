@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<title>June 1st, 2001 🤎 | The Day You Arrived</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&family=Caveat:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f4e7d3, #e6d3c2, #d8c3a5);
+    position: relative;
+    overflow-x: hidden;
+    padding: 30px 20px;
+}
+
+/* Paper texture overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(135deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 4px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- SCRAPBOOK DECOR (vintage fillers) ---------- */
+.decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Torn paper corners */
+.torn-corner {
+    position: absolute;
+    background: #f0e2d0;
+    opacity: 0.4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.top-left-corner { top: -20px; left: -30px; width: 180px; height: 180px; clip-path: polygon(0% 0%, 100% 0%, 0% 100%); transform: rotate(8deg); }
+.top-right-corner { top: -25px; right: -35px; width: 200px; height: 200px; clip-path: polygon(100% 0%, 100% 100%, 0% 0%); transform: rotate(-12deg); }
+.bottom-left-corner { bottom: -25px; left: -30px; width: 190px; height: 190px; clip-path: polygon(0% 100%, 100% 100%, 0% 0%); transform: rotate(-5deg); }
+.bottom-right-corner { bottom: -20px; right: -35px; width: 180px; height: 180px; clip-path: polygon(100% 100%, 0% 100%, 100% 0%); transform: rotate(10deg); }
+
+/* Vintage filler elements */
+.filler-item {
+    position: absolute;
+    opacity: 0.6;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+}
+
+.polaroid {
+    background: #fef5e6;
+    padding: 8px 8px 20px 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: rotate(var(--rot, 0deg));
+    width: 100px;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 10px;
+    color: #8b6b4f;
+}
+.polaroid .photo-placeholder {
+    width: 84px;
+    height: 84px;
+    background: linear-gradient(145deg, #e8d8c4, #dcc9ae);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+.polaroid-1 { top: 8%; right: 3%; --rot: 12deg; }
+.polaroid-2 { bottom: 15%; left: 2%; --rot: -8deg; width: 90px; }
+.polaroid-3 { top: 45%; right: 5%; --rot: -5deg; }
+
+.ticket {
+    position: absolute;
+    background: #f7efdf;
+    padding: 8px 12px;
+    border-left: 3px dashed #c9aa7b;
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    color: #7a5a44;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.ticket-1 { bottom: 20%; right: 8%; transform: rotate(6deg); }
+.ticket-2 { top: 70%; left: 5%; transform: rotate(-10deg); }
+
+.dried-flower {
+    position: absolute;
+    font-size: 45px;
+    opacity: 0.4;
+    animation: floatGentle 6s infinite ease-in-out;
+}
+.flower-spot-1 { top: 15%; left: 4%; transform: rotate(-15deg); animation-delay: 0s; }
+.flower-spot-2 { bottom: 28%; right: 6%; transform: rotate(20deg); animation-delay: 1s; }
+.flower-spot-3 { top: 50%; left: 88%; transform: rotate(-8deg); animation-delay: 2s; }
+.flower-spot-4 { bottom: 8%; left: 12%; transform: rotate(10deg); animation-delay: 0.5s; }
+
+.washi {
+    position: absolute;
+    height: 25px;
+    width: 80px;
+    background: repeating-linear-gradient(45deg, #e8c9a0, #e8c9a0 8px, #d4b084 8px, #d4b084 16px);
+    opacity: 0.5;
+    transform: rotate(var(--rot, 0deg));
+}
+.washi-1 { top: 12%; left: 15%; --rot: -25deg; width: 60px; }
+.washi-2 { bottom: 18%; right: 20%; --rot: 30deg; }
+
+.stamp {
+    position: absolute;
+    border: 2px solid #b8956e;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 9px;
+    font-family: 'Special Elite', monospace;
+    color: #b8956e;
+    background: rgba(248, 240, 225, 0.6);
+    transform: rotate(var(--rot, 0deg));
+}
+.stamp-1 { bottom: 12%; right: 12%; --rot: -15deg; }
+.stamp-2 { top: 25%; left: 18%; --rot: 8deg; }
+
+@keyframes floatGentle {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(3deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* ---------- MAIN CARD (story container) ---------- */
+.story-card {
+    position: relative;
+    z-index: 12;
+    max-width: 750px;
+    margin: 0 auto;
+    background: rgba(254, 248, 235, 0.92);
+    backdrop-filter: blur(5px);
+    border-radius: 32px;
+    padding: 35px 40px 50px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,240,0.8);
+    border: 1px solid rgba(210, 180, 140, 0.5);
+}
+
+.story-card::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    background: repeating-linear-gradient(45deg, rgba(160, 120, 80, 0.03) 0px, rgba(160, 120, 80, 0.03) 2px, transparent 2px, transparent 8px);
+    pointer-events: none;
+    border-radius: 24px;
+}
+
+/* ---------- CALENDAR SECTION (June 2001) ---------- */
+.calendar-container {
+    background: #fffaf0;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,240,0.9);
+    border: 1px solid #e2d0b6;
+}
+
+.calendar-header {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #5a3e36;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.weekday {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #8b6b4f;
+    padding-bottom: 10px;
+}
+
+.calendar-day {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 4px;
+    color: #4a3b2f;
+    position: relative;
+}
+
+/* The circled date — June 1st, 2001 */
+.circled-date {
+    position: relative;
+    color: #c94f2b;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.circled-date::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    border: 2.5px solid #c94f2b;
+    border-radius: 50%;
+    background: rgba(201, 79, 43, 0.08);
+    pointer-events: none;
+}
+
+/* Hand-drawn pen circle effect */
+.pen-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px dashed #c94f2b;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* ---------- STORY TEXT ---------- */
+.story-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.65;
+    color: #5a3e36;
+    text-align: center;
+    margin: 30px 0 25px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+}
+
+.handwritten-note {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: #9b6e50;
+    text-align: center;
+    margin-top: -10px;
+    margin-bottom: 25px;
+}
+
+/* ---------- BABY CHARACTER SECTION ---------- */
+.baby-area {
+    text-align: center;
+    margin: 30px 0 25px;
+    position: relative;
+    min-height: 180px;
+}
+
+.baby-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.baby-sprite {
+    font-size: 85px;
+    display: inline-block;
+    transition: all 0.3s ease;
+    filter: drop-shadow(2px 6px 12px rgba(0,0,0,0.15));
+    animation: crawlIn 1.2s ease-out forwards, sitBounce 2s ease-in-out 1.2s infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes crawlIn {
+    0% {
+        transform: translateX(-200px) rotate(-10deg);
+        opacity: 0;
+    }
+    40% {
+        transform: translateX(10px) rotate(2deg);
+    }
+    70% {
+        transform: translateX(-5px) rotate(-1deg);
+    }
+    100% {
+        transform: translateX(0px) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes sitBounce {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+.wave-hand {
+    animation: wave 1.5s ease-in-out 2s infinite;
+    display: inline-block;
+    transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(25deg); }
+    75% { transform: rotate(-10deg); }
+}
+
+.baby-caption {
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    color: #8b6b4f;
+    margin-top: 12px;
+    opacity: 0.8;
+}
+
+/* ---------- CONTINUE BUTTON ---------- */
+.continue-btn {
+    background: #6b4f3a;
+    color: #fff6ea;
+    border: none;
+    padding: 14px 42px;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 18px rgba(107, 79, 58, 0.3);
+    margin-top: 20px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.continue-btn:hover {
+    background: #8b6248;
+    transform: scale(1.03);
+    box-shadow: 0 10px 22px rgba(107, 79, 58, 0.4);
+}
+
+/* ---------- VINTAGE STICKERS ---------- */
+.vintage-sticker {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    font-size: 12px;
+    background: rgba(255,245,225,0.7);
+    backdrop-filter: blur(4px);
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-family: 'Courier New', monospace;
+    z-index: 15;
+    color: #8b6b4f;
+}
+
+.corner-sticker {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    font-size: 28px;
+    opacity: 0.5;
+    z-index: 15;
+    transform: rotate(8deg);
+}
+
+/* Confetti animation */
+@keyframes fallVintage {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    .story-card {
+        padding: 25px 20px 35px;
+    }
+    .story-text {
+        font-size: 18px;
+    }
+    .calendar-day {
+        font-size: 12px;
+        padding: 6px 2px;
+    }
+    .circled-date::before {
+        width: 28px;
+        height: 28px;
+    }
+    .baby-sprite {
+        font-size: 65px;
+    }
+    .filler-item, .ticket, .polaroid, .dried-flower, .washi, .stamp {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- SCRAPBOOK DECOR -->
+<div class="decor">
+    <div class="torn-corner top-left-corner"></div>
+    <div class="torn-corner top-right-corner"></div>
+    <div class="torn-corner bottom-left-corner"></div>
+    <div class="torn-corner bottom-right-corner"></div>
+    
+    <div class="filler-item polaroid polaroid-1">
+        <div class="photo-placeholder">📸</div>
+        <div>baby's first smile</div>
+    </div>
+    <div class="filler-item polaroid polaroid-2">
+        <div class="photo-placeholder">👶</div>
+        <div>little chaos</div>
+    </div>
+    <div class="filler-item polaroid polaroid-3">
+        <div class="photo-placeholder">🎀</div>
+        <div>sweet dreams</div>
+    </div>
+    
+    <div class="ticket ticket-1">✧ BIRTH ANNOUNCEMENT ✧ <br> June 1, 2001</div>
+    
+    <div class="dried-flower flower-spot-1">🌼</div>
+    <div class="dried-flower flower-spot-2">🌸</div>
+    <div class="dried-flower flower-spot-3">🌿</div>
+    <div class="dried-flower flower-spot-4">🌻</div>
+    
+    <div class="washi washi-1"></div>
+    <div class="washi washi-2"></div>
+    
+    <div class="stamp stamp-1">SPECIAL DELIVERY</div>
+    <div class="stamp stamp-2">HAND STAMPED 💌</div>
+</div>
+
+<div class="vintage-sticker">✿ june 1st, 2001 ✿</div>
+<div class="corner-sticker">🎀</div>
+
+<!-- MAIN STORY CARD -->
+<div class="story-card">
+    
+    <!-- CALENDAR: June 2001 -->
+    <div class="calendar-container">
+        <div class="calendar-header">
+            📅 JUNE 2001
+        </div>
+        <div class="calendar-grid">
+            <div class="weekday">SUN</div>
+            <div class="weekday">MON</div>
+            <div class="weekday">TUE</div>
+            <div class="weekday">WED</div>
+            <div class="weekday">THU</div>
+            <div class="weekday">FRI</div>
+            <div class="weekday">SAT</div>
+            
+            <div class="calendar-day"></div>
+            <div class="calendar-day"></div>
+            <div class="calendar-day"></div>
+            <div class="calendar-day"></div>
+            <div class="calendar-day"></div>
+            <div class="calendar-day circled-date">1</div>
+            <div class="calendar-day">2</div>
+            
+            <div class="calendar-day">3</div>
+            <div class="calendar-day">4</div>
+            <div class="calendar-day">5</div>
+            <div class="calendar-day">6</div>
+            <div class="calendar-day">7</div>
+            <div class="calendar-day">8</div>
+            <div class="calendar-day">9</div>
+            
+            <div class="calendar-day">10</div>
+            <div class="calendar-day">11</div>
+            <div class="calendar-day">12</div>
+            <div class="calendar-day">13</div>
+            <div class="calendar-day">14</div>
+            <div class="calendar-day">15</div>
+            <div class="calendar-day">16</div>
+            
+            <div class="calendar-day">17</div>
+            <div class="calendar-day">18</div>
+            <div class="calendar-day">19</div>
+            <div class="calendar-day">20</div>
+            <div class="calendar-day">21</div>
+            <div class="calendar-day">22</div>
+            <div class="calendar-day">23</div>
+            
+            <div class="calendar-day">24</div>
+            <div class="calendar-day">25</div>
+            <div class="calendar-day">26</div>
+            <div class="calendar-day">27</div>
+            <div class="calendar-day">28</div>
+            <div class="calendar-day">29</div>
+            <div class="calendar-day">30</div>
+        </div>
+        <div class="handwritten-note" style="margin-top: 15px; text-align: center;">
+            ✍️ the day everything changed...
+        </div>
+    </div>
+    
+    <!-- STORY TEXT -->
+    <div class="story-text">
+        "On June 1st, many years ago,<br>
+        a chaotic little creature entered the world..."
+    </div>
+    
+    <!-- BABY CHARACTER -->
+    <div class="baby-area">
+        <div class="baby-container" id="babyContainer">
+            <div class="baby-sprite" id="babySprite">
+                👶🏻
+                <span class="wave-hand" id="waveHand">👋</span>
+            </div>
+            <div class="baby-caption" id="babyCaption">
+            </div>
+        </div>
+    </div>
+    
+    <!-- CONTINUE BUTTON - NOW GOES TO PAGE 3 -->
+    <button class="continue-btn" id="continueBtn">
+        Continue the story 🤍 <span>→</span>
+    </button>
+    
+</div>
+
+<script>
+// Baby animation
+const babySprite = document.getElementById('babySprite');
+const babyCaption = document.getElementById('babyCaption');
+const waveHand = document.getElementById('waveHand');
+
+waveHand.style.display = 'inline-block';
+waveHand.style.fontSize = '45px';
+waveHand.style.marginLeft = '-15px';
+waveHand.style.verticalAlign = 'middle';
+
+babySprite.addEventListener('mouseenter', () => {
+    waveHand.style.animation = 'wave 0.8s ease-in-out infinite';
+    babyCaption.innerHTML = '👋 hiii! wave back! 👋';
+});
+
+babySprite.addEventListener('mouseleave', () => {
+    waveHand.style.animation = 'wave 1.5s ease-in-out 2s infinite';
+    babyCaption.innerHTML = '🤍';
+});
+
+babySprite.addEventListener('click', () => {
+    babySprite.style.transform = 'scale(1.1)';
+    babyCaption.innerHTML = 'hehe 🤭 *giggles*';
+    setTimeout(() => {
+        babySprite.style.transform = '';
+    }, 300);
+    setTimeout(() => {
+        babyCaption.innerHTML = '🤍✨';
+    }, 1500);
+});
+
+// CIRCLE DATE HOVER EFFECT
+const circledDate = document.querySelector('.circled-date');
+if(circledDate) {
+    circledDate.addEventListener('mouseenter', () => {
+        const penRing = document.createElement('div');
+        penRing.className = 'pen-circle';
+        circledDate.style.position = 'relative';
+        circledDate.appendChild(penRing);
+        setTimeout(() => penRing.remove(), 800);
+    });
+}
+
+// ========== FIXED CONTINUE BUTTON - GOES TO PAGE 3 ==========
+const continueBtn = document.getElementById('continueBtn');
+
+continueBtn.addEventListener('click', () => {
+    // Create celebration confetti
+    for(let i = 0; i < 60; i++) {
+        const conf = document.createElement('div');
+        conf.innerHTML = ['🌸', '🌼', '✨', '🤍', '🎀', '👶'][Math.floor(Math.random() * 6)];
+        conf.style.position = 'fixed';
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.top = '-20px';
+        conf.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        conf.style.pointerEvents = 'none';
+        conf.style.zIndex = '9999';
+        conf.style.animation = 'fallVintage 2s linear forwards';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 2000);
+    }
+    
+    // Change button text
+    continueBtn.innerHTML = 'Opening next chapter... ✨';
+    continueBtn.disabled = true;
+    
+    // DIRECTLY GO TO PAGE 3 - FIXED!
+    setTimeout(() => {
+        window.location.href = "page3.html";
+    }, 800);
+});
+
+// Add fall animation style
+if(!document.querySelector('#fallKeyframes')) {
+    const style = document.createElement('style');
+    style.id = 'fallKeyframes';
+    style.textContent = `
+        @keyframes fallVintage {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+}
+</script>
+
+</body>
+</html>

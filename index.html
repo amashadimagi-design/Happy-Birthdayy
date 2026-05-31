@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<title>Happy Birthday Achchi 🤎✨ | Vintage Scrapbook Card</title>
+
+<!-- Google Fonts: Playfair Display + Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- RESET & BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    
+    /* ----- VINTAGE SCRAPBOOK LAYERED BACKGROUND (pure CSS textures) ----- */
+    background: 
+        linear-gradient(135deg, #f4e7d3, #e6d3c2, #d8c3a5);
+    position: relative;
+}
+
+/* Paper texture overlay using CSS only */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(135deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 4px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- SCRAPBOOK DECOR LAYER (CSS-only torn paper + flowers) ---------- */
+.decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Torn paper effects - pure CSS (no external images needed!) */
+.torn {
+    position: absolute;
+    background: #e8d8c4;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    opacity: 0.4;
+}
+
+/* Creating torn edges with clip-path */
+.torn-corner {
+    position: absolute;
+    background: #f0e2d0;
+    opacity: 0.45;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.top-left-corner {
+    top: -20px;
+    left: -30px;
+    width: 180px;
+    height: 180px;
+    clip-path: polygon(0% 0%, 100% 0%, 0% 100%);
+    transform: rotate(8deg);
+}
+
+.top-right-corner {
+    top: -25px;
+    right: -35px;
+    width: 200px;
+    height: 200px;
+    clip-path: polygon(100% 0%, 100% 100%, 0% 0%);
+    transform: rotate(-12deg);
+}
+
+.bottom-left-corner {
+    bottom: -25px;
+    left: -30px;
+    width: 190px;
+    height: 190px;
+    clip-path: polygon(0% 100%, 100% 100%, 0% 0%);
+    transform: rotate(-5deg);
+}
+
+.bottom-right-corner {
+    bottom: -20px;
+    right: -35px;
+    width: 180px;
+    height: 180px;
+    clip-path: polygon(100% 100%, 0% 100%, 100% 0%);
+    transform: rotate(10deg);
+}
+
+/* Paper scraps (extra layering) */
+.paper-scrap {
+    position: absolute;
+    background: #f5ead9;
+    opacity: 0.35;
+    border-radius: 2px;
+    transform: rotate(var(--rot, 0deg));
+}
+
+.scrap-1 {
+    top: 15%;
+    left: 3%;
+    width: 80px;
+    height: 100px;
+    --rot: -6deg;
+    clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+}
+
+.scrap-2 {
+    bottom: 18%;
+    right: 4%;
+    width: 90px;
+    height: 70px;
+    --rot: 8deg;
+    clip-path: polygon(15% 0%, 85% 0%, 100% 30%, 90% 100%, 10% 100%, 0% 70%);
+}
+
+/* CSS Dried Flowers (using pure CSS + emoji fallback) */
+.flower-css {
+    position: absolute;
+    opacity: 0.55;
+}
+
+/* Flower 1 - daisy style */
+.flower-css::before,
+.flower-css::after {
+    content: "";
+    position: absolute;
+    background: radial-gradient(circle, #e8c9a0, #d4b084);
+    border-radius: 50%;
+}
+
+.f1 {
+    top: 8%;
+    left: 3%;
+    width: 70px;
+    height: 70px;
+    animation: floatGentle 6s infinite ease-in-out;
+}
+
+.f1::before {
+    content: "🌼";
+    position: absolute;
+    font-size: 70px;
+    left: 0;
+    top: 0;
+    opacity: 0.7;
+}
+
+.f2 {
+    bottom: 12%;
+    right: 4%;
+    width: 80px;
+    height: 80px;
+    animation: floatGentle 7s infinite ease-in-out reverse;
+}
+
+.f2::before {
+    content: "🌸";
+    position: absolute;
+    font-size: 80px;
+    left: 0;
+    top: 0;
+    opacity: 0.65;
+}
+
+.f3 {
+    top: 60%;
+    right: 6%;
+    width: 60px;
+    height: 60px;
+    animation: floatGentle 5.5s infinite ease-in-out;
+}
+
+.f3::before {
+    content: "🌿";
+    position: absolute;
+    font-size: 60px;
+    left: 0;
+    top: 0;
+    opacity: 0.6;
+}
+
+.f4 {
+    top: 40%;
+    left: 5%;
+    width: 55px;
+    height: 55px;
+    animation: floatGentle 8s infinite ease-in-out;
+}
+
+.f4::before {
+    content: "🍂";
+    position: absolute;
+    font-size: 55px;
+    left: 0;
+    top: 0;
+    opacity: 0.5;
+}
+
+/* extra botanical accents */
+.botanical {
+    position: absolute;
+    font-size: 45px;
+    opacity: 0.3;
+}
+
+.leaf-1 { bottom: 25%; left: 2%; transform: rotate(-20deg); }
+.leaf-2 { top: 20%; right: 3%; transform: rotate(15deg); }
+
+/* floating animation */
+@keyframes floatGentle {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* ---------- MAIN CARD (vintage letter style) ---------- */
+.card {
+    position: relative;
+    z-index: 12;
+    background: rgba(254, 248, 235, 0.92);
+    backdrop-filter: blur(5px);
+    padding: clamp(28px, 6vw, 48px);
+    border-radius: 28px;
+    text-align: center;
+    width: min(760px, 92%);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,240,0.8);
+    border: 1px solid rgba(210, 180, 140, 0.5);
+}
+
+/* vintage paper texture inside card */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    background: repeating-linear-gradient(45deg, rgba(160, 120, 80, 0.03) 0px, rgba(160, 120, 80, 0.03) 2px, transparent 2px, transparent 8px);
+    pointer-events: none;
+    border-radius: 20px;
+}
+
+/* decorative tape effect */
+.card::after {
+    content: "✧";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    color: #c9aa7b;
+    background: rgba(255,245,220,0.8);
+    padding: 0 20px;
+    border-radius: 20px;
+    letter-spacing: 8px;
+}
+
+/* ---------- TYPOGRAPHY ---------- */
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #5a3e36;
+    font-size: clamp(26px, 5vw, 40px);
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+    position: relative;
+    display: inline-block;
+}
+
+h1:after {
+    content: "✿";
+    font-size: 32px;
+    margin-left: 12px;
+    color: #c9aa7b;
+    font-weight: normal;
+    display: inline-block;
+    animation: spinSlow 8s infinite linear;
+}
+
+@keyframes spinSlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.message {
+    color: #5b4636;
+    font-size: clamp(15px, 2.6vw, 19px);
+    line-height: 1.75;
+    font-weight: 500;
+    background: rgba(250, 242, 225, 0.6);
+    padding: 16px 24px;
+    border-radius: 32px;
+    margin: 15px 0 10px;
+    letter-spacing: 0.3px;
+}
+
+/* ---------- BUTTONS ---------- */
+.buttons {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    padding: 12px 32px;
+    border: none;
+    border-radius: 60px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+}
+
+#yesBtn {
+    background: #6b4f3a;
+    color: #fff6ea;
+    border: 1px solid #c8aa87;
+}
+
+#yesBtn:hover {
+    background: #8b6248;
+    transform: scale(1.05);
+    box-shadow: 0 8px 18px rgba(107, 79, 58, 0.3);
+}
+
+#noBtn {
+    background: #e1cfb5;
+    color: #5a3f2e;
+    border: 1px solid #bb9e7e;
+}
+
+#noBtn:hover {
+    background: #d6be9c;
+    transform: scale(0.98);
+}
+
+#funnyText {
+    margin-top: 28px;
+    background: #fff3e6;
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #a5512b;
+    display: none;
+    border-left: 5px solid #e3b38b;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* ---------- FLOWER CONFETTI ---------- */
+.confetti {
+    position: fixed;
+    top: -60px;
+    font-size: 24px;
+    animation: fallVintage linear forwards;
+    z-index: 9999;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+@keyframes fallVintage {
+    to {
+        transform: translateY(110vh) rotate(780deg);
+        opacity: 0;
+    }
+}
+
+/* vintage corner stamp */
+.vintage-sticker {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 10;
+    font-size: 14px;
+    background: rgba(255,245,225,0.7);
+    backdrop-filter: blur(4px);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-family: 'Courier New', monospace;
+    pointer-events: none;
+    letter-spacing: 1px;
+    color: #8b6b4f;
+}
+
+/* RESPONSIVE */
+@media (max-width: 680px) {
+    .card {
+        padding: 24px 20px;
+    }
+    button {
+        width: 70%;
+        padding: 10px 18px;
+    }
+    .torn-corner {
+        opacity: 0.3;
+    }
+    .flower-css::before {
+        font-size: 50px !important;
+    }
+    .vintage-sticker {
+        bottom: 8px;
+        left: 8px;
+        font-size: 10px;
+    }
+    h1:after {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- SCRAPBOOK DECOR - ALL CSS, NO EXTERNAL IMAGES! -->
+<div class="decor">
+    <!-- Torn paper corners (pure CSS shapes) -->
+    <div class="torn-corner top-left-corner"></div>
+    <div class="torn-corner top-right-corner"></div>
+    <div class="torn-corner bottom-left-corner"></div>
+    <div class="torn-corner bottom-right-corner"></div>
+    
+    <!-- Additional paper scraps -->
+    <div class="paper-scrap scrap-1"></div>
+    <div class="paper-scrap scrap-2"></div>
+    
+    <!-- CSS Dried Flowers (using emoji + styling) -->
+    <div class="flower-css f1"></div>
+    <div class="flower-css f2"></div>
+    <div class="flower-css f3"></div>
+    <div class="flower-css f4"></div>
+    
+    <!-- Botanical accents -->
+    <div class="botanical leaf-1">🌾</div>
+    <div class="botanical leaf-2">🍃</div>
+</div>
+
+<!-- tiny vintage stamp -->
+<div class="vintage-sticker">✿ From your Best Friend.. ✿</div>
+
+<!-- MAIN CARD -->
+<div class="card">
+    <h1>Hiii Achchii 💌</h1>
+    
+    <p class="message">
+        Here I am, your beautiful, sweet, caring, loving best friend<br>
+        doing her best friend duties!!! 🤍✨<br><br>
+        So... you wanna continue?? 👀
+    </p>
+    
+    <div class="buttons">
+        <button id="yesBtn">YES 🤍</button>
+        <button id="noBtn">NO 🙄</button>
+    </div>
+    
+    <p id="funnyText">
+        Huhh gotcha... 😏<br><br>
+        You think you have a choice??<br>
+        Noo gurlll just click YES already...<br>
+        (There is a BIG yes button 🤨)
+    </p>
+</div>
+
+<script>
+// ---------------------------
+// VINTAGE SCRAPBOOK INTERACTIONS + FLOWER CONFETTI
+// ---------------------------
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const funnyText = document.getElementById("funnyText");
+
+// Vintage emoji set for confetti
+const vintageEmojis = ["🌸", "🌼", "🌿", "🍂", "🌾", "🍁", "🌻", "✨", "🤍", "🌷", "🌺", "🕯️", "🍃"];
+
+// Add shake animation style if not exists
+if (!document.querySelector('#shakeStyle')) {
+    const shakeStyle = document.createElement('style');
+    shakeStyle.id = 'shakeStyle';
+    shakeStyle.textContent = `
+        @keyframes shakeQuick {
+            0% { transform: translateX(0px); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-3px); }
+            100% { transform: translateX(0px); }
+        }
+    `;
+    document.head.appendChild(shakeStyle);
+}
+
+// ----- NO BUTTON BEHAVIOR (playful) -----
+noBtn.addEventListener("click", () => {
+    funnyText.style.display = "block";
+    
+    noBtn.disabled = true;
+    noBtn.style.opacity = "0.5";
+    noBtn.style.cursor = "default";
+    noBtn.style.transform = "scale(0.96)";
+    
+    yesBtn.style.transform = "scale(1.2)";
+    yesBtn.style.boxShadow = "0 0 0 3px #f7d9b5, 0 8px 18px rgba(0,0,0,0.2)";
+    
+    noBtn.style.animation = "shakeQuick 0.3s ease-in-out";
+    setTimeout(() => {
+        if(noBtn) noBtn.style.animation = "";
+    }, 300);
+    
+    // floating reminder
+    const reminder = document.createElement("div");
+    reminder.innerHTML = "👉🤨👈";
+    reminder.style.position = "fixed";
+    reminder.style.bottom = "30%";
+    reminder.style.left = "50%";
+    reminder.style.transform = "translateX(-50%)";
+    reminder.style.fontSize = "2rem";
+    reminder.style.opacity = "0";
+    reminder.style.transition = "opacity 0.5s";
+    reminder.style.pointerEvents = "none";
+    reminder.style.zIndex = "999";
+    document.body.appendChild(reminder);
+    setTimeout(() => { reminder.style.opacity = "0.8"; }, 20);
+    setTimeout(() => { reminder.style.opacity = "0"; setTimeout(()=>reminder.remove(), 800); }, 2000);
+});
+
+// ----- YES BUTTON (magical celebration + confetti) -----
+yesBtn.addEventListener("click", () => {
+    yesBtn.disabled = true;
+    noBtn.disabled = true;
+    yesBtn.style.opacity = "0.8";
+    noBtn.style.opacity = "0.6";
+    
+    // Flower confetti storm
+    const confettiCount = 100;
+    for (let i = 0; i < confettiCount; i++) {
+        const flowerPiece = document.createElement("div");
+        flowerPiece.classList.add("confetti");
+        
+        const randomIcon = vintageEmojis[Math.floor(Math.random() * vintageEmojis.length)];
+        flowerPiece.innerHTML = randomIcon;
+        
+        flowerPiece.style.left = Math.random() * 100 + "vw";
+        flowerPiece.style.animationDuration = (Math.random() * 3.5 + 2) + "s";
+        flowerPiece.style.fontSize = (Math.random() * 25 + 18) + "px";
+        flowerPiece.style.opacity = Math.random() * 0.9 + 0.5;
+        document.body.appendChild(flowerPiece);
+        
+        setTimeout(() => {
+            if(flowerPiece && flowerPiece.remove) flowerPiece.remove();
+        }, 6000);
+    }
+    
+    // Sparkle burst on card
+    for (let s = 0; s < 30; s++) {
+        const spark = document.createElement("div");
+        spark.innerHTML = "✨";
+        spark.style.position = "fixed";
+        spark.style.left = Math.random() * window.innerWidth + "px";
+        spark.style.top = Math.random() * window.innerHeight + "px";
+        spark.style.fontSize = (Math.random() * 20 + 16) + "px";
+        spark.style.pointerEvents = "none";
+        spark.style.zIndex = "9998";
+        spark.style.transition = "transform 0.9s ease-out, opacity 1s";
+        spark.style.opacity = "1";
+        document.body.appendChild(spark);
+        setTimeout(() => {
+            spark.style.transform = "translateY(-80px) scale(0.5)";
+            spark.style.opacity = "0";
+            setTimeout(() => spark.remove(), 1000);
+        }, 20);
+    }
+    
+    yesBtn.innerText = "🌸 Loading magic... 🌸";
+    
+    // Redirect to page2
+    setTimeout(() => {
+        window.location.href = "page2.html";
+    }, 2600);
+});
+
+// Page load fade-in effect
+window.addEventListener('load', () => {
+    document.body.style.opacity = "0";
+    document.body.style.transition = "opacity 0.9s ease-out";
+    document.body.style.opacity = "1";
+    funnyText.style.display = "none";
+    
+    // Add pressed flower decoration
+    const pressedFlower = document.createElement("div");
+    pressedFlower.innerHTML = "🌼";
+    pressedFlower.style.position = "fixed";
+    pressedFlower.style.bottom = "15px";
+    pressedFlower.style.right = "20px";
+    pressedFlower.style.fontSize = "24px";
+    pressedFlower.style.opacity = "0.25";
+    pressedFlower.style.zIndex = "9";
+    pressedFlower.style.pointerEvents = "none";
+    document.body.appendChild(pressedFlower);
+});
+
+// Hover effects for YES button
+yesBtn.addEventListener("mouseenter", () => {
+    if(!yesBtn.disabled) yesBtn.style.transform = "scale(1.04)";
+});
+yesBtn.addEventListener("mouseleave", () => {
+    if(!yesBtn.disabled) yesBtn.style.transform = "scale(1)";
+});
+
+// Preserve scrapbook feel - disable right click
+document.addEventListener('contextmenu', (e) => e.preventDefault());
+</script>
+</body>
+</html>

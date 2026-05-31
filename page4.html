@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<title>A Letter for You 🤍 | Happy Birthday Achchi</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&family=Caveat:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f4e7d3, #e6d3c2, #d8c3a5);
+    position: relative;
+    overflow-x: hidden;
+    padding: 30px 20px;
+}
+
+/* Paper texture overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(135deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 4px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- BACKGROUND PHOTOS (hidden initially, shown after envelope opens) ---------- */
+.background-photos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.background-photos.show {
+    opacity: 1;
+}
+
+/* Individual photo frames scattered in background */
+.bg-photo {
+    position: absolute;
+    opacity: 0.65;
+    filter: drop-shadow(0 8px 15px rgba(0,0,0,0.15));
+    transition: transform 0.3s ease;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.bg-photo:hover {
+    transform: scale(1.02);
+    opacity: 0.85;
+}
+
+/* Vintage polaroid style for background photos */
+.bg-photo {
+    background: #fef5e6;
+    padding: 8px 8px 20px 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transform: rotate(var(--rot, 0deg));
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 11px;
+    color: #8b6b4f;
+}
+
+.bg-photo img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-placeholder-bg {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(145deg, #e8d8c4, #dcc9ae);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    color: #b8956e;
+}
+
+/* Position each photo */
+.photo-1 { top: 5%; left: 2%; --rot: -8deg; }
+.photo-2 { top: 15%; right: 2%; --rot: 12deg; }
+.photo-3 { bottom: 20%; left: 1%; --rot: 5deg; }
+.photo-4 { bottom: 10%; right: 3%; --rot: -6deg; }
+.photo-5 { top: 45%; left: 85%; --rot: -3deg; }
+.photo-6 { top: 70%; left: 15%; --rot: 7deg; }
+
+/* ---------- ENVELOPE SECTION ---------- */
+.envelope-container {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 380px;
+    height: 260px;
+    background: #e8d5b5;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,240,0.6);
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.envelope:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: #dcc9a5;
+    transform-origin: top;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    border-bottom: 3px solid #c9aa7b;
+}
+
+.envelope-flap::before {
+    content: "✧";
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    color: #c9aa7b;
+    background: #fef5e6;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.envelope-flap.open {
+    height: 100%;
+    background: #f0e0c0;
+}
+
+.envelope-body {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: #8b6b4f;
+    letter-spacing: 2px;
+}
+
+.envelope-body::before {
+    content: "💌";
+    font-size: 35px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.click-hint {
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    color: #a08060;
+    opacity: 0.8;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+/* ---------- LETTER CARD ---------- */
+.letter-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    z-index: 25;
+    width: min(700px, 90%);
+    max-height: 85vh;
+    background: rgba(254, 248, 235, 0.98);
+    backdrop-filter: blur(4px);
+    border-radius: 28px;
+    padding: 35px 35px 40px;
+    box-shadow: 0 30px 50px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,240,0.8);
+    border: 1px solid rgba(210, 180, 140, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    pointer-events: none;
+}
+
+.letter-card.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+.letter-card::-webkit-scrollbar {
+    width: 6px;
+}
+.letter-card::-webkit-scrollbar-track {
+    background: #e8d8c4;
+    border-radius: 10px;
+}
+.letter-card::-webkit-scrollbar-thumb {
+    background: #c9aa7b;
+    border-radius: 10px;
+}
+
+.letter-content {
+    font-family: 'Poppins', sans-serif;
+    color: #5a4638;
+    line-height: 1.75;
+    font-size: 14px;
+}
+
+.letter-greeting {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    color: #c94f2b;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.letter-text {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.letter-signature {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: #8b6b4f;
+    text-align: right;
+    margin-top: 20px;
+    border-top: 1px dashed #e2d0b6;
+    padding-top: 15px;
+}
+
+.heart-decoration {
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 5px;
+    margin: 15px 0;
+    color: #d4a373;
+}
+
+.close-letter {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #8b6b4f;
+    transition: 0.2s;
+    font-family: monospace;
+    z-index: 26;
+}
+
+.close-letter:hover {
+    transform: scale(1.1);
+    color: #c94f2b;
+}
+
+/* ---------- SURPRISE MESSAGE (appears after closing letter) ---------- */
+.surprise-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: 100;
+    background: rgba(254, 248, 235, 0.98);
+    backdrop-filter: blur(8px);
+    padding: 35px 45px;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 30px 50px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,240,0.8);
+    border: 2px solid #e2c6a5;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    min-width: 320px;
+}
+
+.surprise-message.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+.surprise-message p {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: #c94f2b;
+    margin-bottom: 20px;
+}
+
+.surprise-message .heart-big {
+    font-size: 50px;
+    margin: 10px 0;
+    letter-spacing: 8px;
+}
+
+.start-again-btn {
+    background: #6b4f3a;
+    color: #fff6ea;
+    border: none;
+    padding: 12px 32px;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.start-again-btn:hover {
+    background: #8b6248;
+    transform: scale(1.05);
+}
+
+/* ---------- VINTAGE DECOR ---------- */
+.decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.torn-corner {
+    position: absolute;
+    background: #f0e2d0;
+    opacity: 0.35;
+}
+.top-left-corner { top: -20px; left: -30px; width: 180px; height: 180px; clip-path: polygon(0% 0%, 100% 0%, 0% 100%); transform: rotate(8deg); }
+.top-right-corner { top: -25px; right: -35px; width: 200px; height: 200px; clip-path: polygon(100% 0%, 100% 100%, 0% 0%); transform: rotate(-12deg); }
+.bottom-left-corner { bottom: -25px; left: -30px; width: 190px; height: 190px; clip-path: polygon(0% 100%, 100% 100%, 0% 0%); transform: rotate(-5deg); }
+.bottom-right-corner { bottom: -20px; right: -35px; width: 180px; height: 180px; clip-path: polygon(100% 100%, 0% 100%, 100% 0%); transform: rotate(10deg); }
+
+.dried-flower {
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.3;
+    animation: floatGentle 6s infinite ease-in-out;
+}
+.flower-spot-1 { top: 8%; left: 10%; }
+.flower-spot-2 { bottom: 15%; right: 12%; animation-delay: 1s; }
+
+@keyframes floatGentle {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(3deg); }
+}
+
+/* Falling flowers animation */
+.falling-flower {
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 200;
+    animation: fallDown linear forwards;
+}
+
+@keyframes fallDown {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .envelope {
+        width: 280px;
+        height: 190px;
+    }
+    .bg-photo img, .photo-placeholder-bg {
+        width: 100px;
+        height: 100px;
+    }
+    .bg-photo {
+        padding: 5px 5px 15px 5px;
+    }
+    .letter-card {
+        padding: 25px 20px 30px;
+    }
+    .letter-text {
+        font-size: 12px;
+    }
+    .surprise-message p {
+        font-size: 24px;
+    }
+    .surprise-message {
+        padding: 25px 30px;
+        min-width: 280px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND PHOTOS (initially hidden, appears after envelope opens) -->
+<div class="background-photos" id="backgroundPhotos">
+    <!-- PHOTO 1 -->
+    <div class="bg-photo photo-1">
+        <img src="photo4.jpeg" alt="Memory 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder-bg" style="display: none;">📸✨</div>
+        <div>Georgous ✿</div>
+    </div>
+    
+    <!-- PHOTO 2 -->
+    <div class="bg-photo photo-2">
+        <img src="photo5.jpeg" alt="Memory 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder-bg" style="display: none;">🌸💕</div>
+        <div>Cute</div>
+    </div>
+    
+    <!-- PHOTO 3 -->
+    <div class="bg-photo photo-3">
+        <img src="photo6.jpeg" alt="Memory 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder-bg" style="display: none;">👯‍♀️✨</div>
+        <div>Sweet</div>
+    </div>
+    
+    <!-- PHOTO 4 -->
+    <div class="bg-photo photo-4">
+        <img src="photo7.jpeg" alt="Memory 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder-bg" style="display: none;">🎀💖</div>
+        <div>Beautiful</div>
+    </div>
+    
+    <!-- PHOTO 5 -->
+    <div class="bg-photo photo-5">
+        <img src="photo9.jpeg" alt="Memory 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder-bg" style="display: none;">💌🤍</div>
+        <div>Stunning</div>
+    </div>
+    
+    <!-- PHOTO 6 -->
+    <div class="bg-photo photo-6">
+        <img src="photo10.jpeg" alt="Memory 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder-bg" style="display: none;">🌼✨</div>
+        <div>Elegant</div>
+    </div>
+</div>
+
+<!-- DECOR LAYER -->
+<div class="decor">
+    <div class="torn-corner top-left-corner"></div>
+    <div class="torn-corner top-right-corner"></div>
+    <div class="torn-corner bottom-left-corner"></div>
+    <div class="torn-corner bottom-right-corner"></div>
+    <div class="dried-flower flower-spot-1">🌼</div>
+    <div class="dried-flower flower-spot-2">🌸</div>
+</div>
+
+<!-- ENVELOPE SECTION -->
+<div class="envelope-container" id="envelopeContainer">
+    <div class="envelope" id="envelope">
+        <div class="envelope-flap" id="envelopeFlap"></div>
+        <div class="envelope-body">
+            Click to open<br>
+            a letter for you 💌
+        </div>
+    </div>
+</div>
+<div class="click-hint" id="clickHint">
+    ✨ tap the envelope ✨
+</div>
+
+<!-- LETTER CARD -->
+<div class="letter-card" id="letterCard">
+    <button class="close-letter" id="closeLetter">✕</button>
+    
+    <div class="letter-content">
+        <div class="letter-greeting">
+            Hiii Achchiii...
+        </div>
+        
+        <div class="letter-text">
+            Wish u a happy happy happy birthdayyy!!! 🎂✨
+        </div>
+        
+        <div class="letter-text">
+            I wish this new beginning brings u all the happiness, success, joy, love, and everything u wish for...
+        </div>
+        
+        <div class="letter-text">
+            Woahh, u're already 25 now... But u know, I still clearly remember the girl I met when we were only 14 years old...
+        </div>
+        
+        <div class="letter-text">
+            That quiet, calm girl who wore a perfectly neat uniform and ran to the school van when uncl came and sat on the horn...
+        </div>
+        
+        <div class="letter-text">
+            The one who always brought me jasmine flowers every morning, which I used to keep safe all day, bring home, and collect...
+        </div>
+        
+        <div class="letter-text">
+            The one who gave me 20s when I wanted to go to the canteen but didn't have any money with me... hkz...
+        </div>
+        
+        <div class="letter-text">
+            The girl who listened to my nonstop chattering even though she was one of the quietest people I've ever met...
+        </div>
+        
+        <div class="letter-text">
+            The girl who came to scl even when none of her friends came, just because I went to scl...
+        </div>
+        
+        <div class="letter-text">
+            U have no idea how much I loved that girl back then (n still today too...). I may not have shown it properly back then, but u know, if it wasn't you, there is no one else I would choose as my best friend...
+        </div>
+        
+        <div class="letter-text">
+            No matter what happened, it was always you who stayed by my side, and u will be my best best girl forever...
+        </div>
+        
+        <div class="letter-text">
+            And do you know, I'm sooo proud of you... Seeing u achieve all of your goals... I know how hard u work for them. That's why I'm saying u deserve all the success in the world...
+        </div>
+        
+        <div class="letter-text">
+            Whatever u want, just go for it without holding back... I'll be by your side every step of the way... I'll catch u if u fall, and I'll back u up so u can start again...
+        </div>
+        
+        <div class="letter-text">
+            Achchii, I don't know how to write all those beautiful poems to say how much you mean to me...
+        </div>
+        
+        <div class="letter-text">
+            But I hope u know how much I love you and how much u mean to me...
+        </div>
+        
+        <div class="letter-text">
+            No matter where u are, no matter who u're with, no matter how many times we text or call now, or after how long we get to meet, u'll be the only one I call my best friend, and nothing can change that...
+        </div>
+        
+        <div class="letter-text">
+            Sooo have a wonderful birthdayyy, mttii... 🎀
+        </div>
+        
+        <div class="letter-text">
+            I lv u to the moon n back... 🌙✨
+        </div>
+        
+        <div class="letter-text">
+            PS: Mt treats ewnn hode... bln inne mm... 🍫
+        </div>
+        
+        <div class="letter-text">
+            Plus, I hope u liked this... I know this is not much, but I hope u loved it...
+        </div>
+        
+        <div class="letter-text">
+            Byeeeee... 👋💕
+        </div>
+        
+        <div class="heart-decoration">
+            ✿ ✤ ✿
+        </div>
+        
+        <div class="letter-signature">
+            From your loving best friend,<br>
+            Dimagi... ❤️
+        </div>
+    </div>
+</div>
+
+<!-- SURPRISE MESSAGE (appears after closing letter) -->
+<div class="surprise-message" id="surpriseMessage">
+    <p>Hope U loved my lil suprise.. Luv yaaa 💕</p>
+    <div class="heart-big">❤️ 💕 💗</div>
+    <button class="start-again-btn" id="startAgainBtn">wanna start again? 🎀</button>
+</div>
+
+<script>
+const envelopeContainer = document.getElementById('envelopeContainer');
+const envelope = document.getElementById('envelope');
+const envelopeFlap = document.getElementById('envelopeFlap');
+const letterCard = document.getElementById('letterCard');
+const backgroundPhotos = document.getElementById('backgroundPhotos');
+const clickHint = document.getElementById('clickHint');
+const closeLetter = document.getElementById('closeLetter');
+const surpriseMessage = document.getElementById('surpriseMessage');
+const startAgainBtn = document.getElementById('startAgainBtn');
+
+let isOpen = false;
+let isLetterClosed = false;
+
+// Function to create falling flowers
+function createFallingFlowers() {
+    const flowers = ['🌸', '🌼', '🌻', '🌺', '🌸', '💕', '✨', '🎀', '❤️', '💗'];
+    
+    for (let i = 0; i < 80; i++) {
+        setTimeout(() => {
+            const flower = document.createElement('div');
+            flower.className = 'falling-flower';
+            flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            flower.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            flower.style.opacity = Math.random() * 0.7 + 0.3;
+            document.body.appendChild(flower);
+            
+            setTimeout(() => flower.remove(), 5000);
+        }, i * 30);
+    }
+}
+
+// Open envelope function
+function openEnvelope() {
+    if (isOpen) return;
+    isOpen = true;
+    
+    // Open the envelope flap
+    envelopeFlap.classList.add('open');
+    
+    // Hide hint
+    clickHint.style.opacity = '0';
+    setTimeout(() => {
+        clickHint.style.display = 'none';
+    }, 500);
+    
+    // Show background photos with fade in
+    backgroundPhotos.classList.add('show');
+    
+    // Show letter card after a short delay
+    setTimeout(() => {
+        letterCard.classList.add('open');
+    }, 400);
+    
+    // Create sparkles
+    createSparkles();
+}
+
+// Create sparkles when envelope opens
+function createSparkles() {
+    for (let i = 0; i < 40; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.innerHTML = ['✨', '💕', '🌸', '🎀', '💌', '🤍'][Math.floor(Math.random() * 6)];
+        sparkle.style.position = 'fixed';
+        sparkle.style.left = Math.random() * 100 + 'vw';
+        sparkle.style.top = Math.random() * 100 + 'vh';
+        sparkle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        sparkle.style.pointerEvents = 'none';
+        sparkle.style.zIndex = '30';
+        sparkle.style.opacity = '0.8';
+        sparkle.style.transition = 'all 2s ease-out';
+        document.body.appendChild(sparkle);
+        
+        setTimeout(() => {
+            sparkle.style.transform = 'translateY(-100px) rotate(360deg)';
+            sparkle.style.opacity = '0';
+            setTimeout(() => sparkle.remove(), 2000);
+        }, 50);
+    }
+}
+
+// Close letter function (shows surprise message)
+function closeLetterCard() {
+    letterCard.classList.remove('open');
+    
+    // Show surprise message after letter closes
+    setTimeout(() => {
+        surpriseMessage.classList.add('show');
+        createFallingFlowers(); // Make flowers fall from background
+    }, 300);
+}
+
+// Click on envelope to open
+envelopeContainer.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!isOpen) {
+        openEnvelope();
+    }
+});
+
+// Close letter when X is clicked
+closeLetter.addEventListener('click', () => {
+    if (letterCard.classList.contains('open')) {
+        closeLetterCard();
+    }
+});
+
+// Start again button - redirect to index.html (page 1)
+startAgainBtn.addEventListener('click', () => {
+    // Create one last flower celebration before redirecting
+    for (let i = 0; i < 50; i++) {
+        const flower = document.createElement('div');
+        flower.innerHTML = ['🌸', '🌼', '💕', '✨', '🎀'][Math.floor(Math.random() * 5)];
+        flower.style.position = 'fixed';
+        flower.style.left = Math.random() * 100 + 'vw';
+        flower.style.top = '-20px';
+        flower.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        flower.style.pointerEvents = 'none';
+        flower.style.zIndex = '9999';
+        flower.style.animation = 'fallDown 1.5s linear forwards';
+        document.body.appendChild(flower);
+        setTimeout(() => flower.remove(), 1500);
+    }
+    
+    setTimeout(() => {
+        window.location.href = "index.html";
+    }, 500);
+});
+
+// Also close when clicking outside the letter
+document.addEventListener('click', (e) => {
+    if (isOpen && letterCard.classList.contains('open')) {
+        if (!letterCard.contains(e.target) && !envelopeContainer.contains(e.target) && e.target !== closeLetter) {
+            closeLetterCard();
+        }
+    }
+});
+
+// Hover effect on envelope
+envelope.addEventListener('mouseenter', () => {
+    if (!isOpen) {
+        envelope.style.transform = 'scale(1.02)';
+    }
+});
+envelope.addEventListener('mouseleave', () => {
+    if (!isOpen) {
+        envelope.style.transform = 'scale(1)';
+    }
+});
+
+// Add floatUp animation for petals
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes floatUp {
+        to {
+            transform: translateY(-110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
